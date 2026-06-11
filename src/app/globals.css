@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-electric-iris: #533afd;
+  --color-lumen-violet: #8087ff;
+  --color-midnight-ink: #061b31;
+  --color-steel: #50617a;
+  --color-slate: #64748d;
+  --color-pewter: #7d8ba4;
+  --color-fog: #3c4f69;
+  --color-mist: #e5edf5;
+  --color-snow: #f8fafd;
+  --color-paper: #ffffff;
+  --color-ember: #ff6118;
+  --color-solar: #ffbb00;
+  --color-periwinkle-tint: #e2e4ff;
+  --color-iris-glow: #d6d9fc;
+  --color-verdant: #81b81a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --shadow-xl: rgba(0, 0, 0, 0.2) 0px 0px 32px 8px;
+  --shadow-xl-2: rgba(50, 50, 93, 0.12) 0px 16px 32px 0px;
+  --shadow-xl-3: rgba(23, 23, 23, 0.08) 0px 15px 35px 0px;
+  --shadow-sm: rgba(23, 23, 23, 0.06) 0px 3px 6px 0px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #533afd 0%, #50617a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #e5edf5;
+  color: #061b31;
+  font-family: var(--font-manrope, 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif);
+  font-feature-settings: 'tnum' on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }

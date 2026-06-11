@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 시민 제안 게시판
 
-## Getting Started
+경기도 시흥시 시민들이 익명으로 제안을 접수하고 확인할 수 있는 참여형 플랫폼입니다.
 
-First, run the development server:
+## 주요 기능
+
+- **익명 제안 접수** — 로그인 없이 누구나 제안 제출 가능
+- **제안 목록 & 상세 보기** — 접수된 제안을 카드 형태로 열람
+- **현황 대시보드** — 전체/오늘/이번 달 건수 요약 카드, 7일 추이 꺾은선 차트, 월별 막대 차트
+- **Supabase 실시간 연동** — 제출 즉시 DB 저장 및 목록 반영
+
+## 기술 스택
+
+| 항목 | 선택 |
+|------|------|
+| 프레임워크 | Next.js (App Router) |
+| 언어 | TypeScript |
+| 스타일 | Tailwind CSS v4 |
+| 차트 | Recharts |
+| 백엔드 | Supabase (PostgreSQL) |
+
+## 시작하기
 
 ```bash
+# 패키지 설치
+npm install
+
+# 환경 변수 설정
+cp .env.local.example .env.local
+# .env.local에 Supabase URL과 Anon Key 입력
+
+# 개발 서버 실행
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 환경 변수
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Supabase 테이블 구조
 
-## Learn More
+```sql
+CREATE TABLE proposals (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title text NOT NULL,
+  content text NOT NULL,
+  tag text,
+  created_at timestamptz DEFAULT now()
+);
+```
 
-To learn more about Next.js, take a look at the following resources:
+RLS 정책: SELECT 및 INSERT 모두 공개 허용 (익명 게시판)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 디자인 시스템
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Stripe 스타일 디자인 토큰 기반
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Primary: Electric Iris `#533afd`
+- Background: Mist `#e5edf5`
+- Font: Manrope (Google Fonts)
